@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="EduMARS: a multimodal benchmark for rubric-based assessment of Chinese K–12 student answers.">
+    <title>EduMARS: A Multimodal Benchmark for Rubric-aligned Evaluation</title>
+    <style>
+      :root {
+        --ink: #202124;
+        --muted: #5f6368;
+        --link: #1a5c96;
+        --rule: #dadce0;
+        --soft: #f7f8f9;
+        --content-width: 960px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 15px;
+        line-height: 1.68;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--link); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .page { width: min(var(--content-width), calc(100% - 44px)); margin: 0 auto; }
+      header { min-height: 78px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule); }
+      .top-links { display: flex; gap: 22px; margin-left: auto; color: var(--muted); font-size: 13px; }
+      .top-links a { color: inherit; }
+      main { padding-bottom: 38px; }
+      .paper-head { padding: 50px 0 35px; text-align: center; }
+      h1 {
+        max-width: 900px;
+        margin: 0 auto;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(30px, 4vw, 43px);
+        font-weight: 400;
+        letter-spacing: -.025em;
+        line-height: 1.2;
+      }
+      .subtitle { margin: 13px auto 0; color: #52575c; font-family: Georgia, "Times New Roman", serif; font-size: 18px; }
+      .resources { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 23px; }
+      .resources a { display: inline-block; padding: 7px 13px; border: 1px solid #cbd2d9; border-radius: 3px; color: #244e72; font-size: 13px; }
+      .resources a:hover { background: var(--soft); text-decoration: none; }
+      section { margin-top: 31px; }
+      h2 { margin: 0 0 11px; font-size: 21px; font-weight: 600; line-height: 1.35; }
+      p { margin: 0 0 12px; }
+      .overview { max-width: 900px; margin: 30px auto 0; color: #303438; font-size: 16px; line-height: 1.72; text-align: justify; text-align-last: left; }
+      .overview p { margin: 0 0 18px; }
+      .overview ul { margin: 3px 0 19px; padding-left: 25px; }
+      .overview li { margin: 4px 0; }
+      figure { margin: 0; }
+      .figure-wrap { padding: 11px; border: 1px solid var(--rule); background: #fff; }
+      .figure-wrap img { display: block; width: 100%; height: auto; }
+      figcaption { margin-top: 9px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+      .figure-label { color: #343a40; font-weight: 600; }
+      .chart-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
+      .chart-grid figure { min-width: 0; }
+      .chart-grid .figure-wrap { padding: 5px; }
+      .chart-grid figcaption { margin-top: 6px; font-size: 11px; }
+      .data-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+      .data-grid figure { min-width: 0; }
+      .sample-card { padding: 15px; border: 1px solid var(--rule); }
+      .sample-meta { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+      .sample-question { margin: 0 0 12px; font-size: 14px; line-height: 1.55; }
+      .sample-answer { display: block; width: 100%; height: auto; border: 1px solid #e3e5e7; }
+      .math-expression { white-space: nowrap; }
+      .sample-label { margin: 12px 0 5px; font-size: 13px; font-weight: 600; }
+      .response-heading { display: flex; justify-content: space-between; gap: 10px; margin: 13px 0 8px; font-size: 13px; font-weight: 600; }
+      .score-value, .overall-score { color: #b42318; font-weight: 700; }
+      .sample-annotations { margin: 0; padding-left: 18px; color: #45494d; font-size: 12px; line-height: 1.55; }
+      .sample-annotations li + li { margin-top: 8px; }
+      .sample-annotations strong { color: #303438; }
+      .stats-note { margin: 12px 0 0; color: #45494d; font-size: 13px; line-height: 1.6; }
+      .samples-heading { margin-top: 25px; }
+      .section-intro { margin: 0 0 15px; color: #45494d; }
+      footer { padding: 20px 0 30px; border-top: 1px solid var(--rule); color: #74777a; font-size: 12px; }
+      @media (max-width: 640px) {
+        .page { width: min(var(--content-width), calc(100% - 30px)); }
+        header { min-height: 65px; }
+        .top-links { gap: 12px; font-size: 12px; }
+        .paper-head { padding: 36px 0 24px; }
+        .subtitle { font-size: 16px; }
+        .resources { gap: 7px; }
+        .resources a { padding: 6px 10px; }
+        .overview { font-size: 15px; }
+        .figure-wrap { padding: 5px; }
+        .chart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .data-grid { grid-template-columns: 1fr; gap: 16px; }
+        .sample-card { padding: 12px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <nav class="top-links" aria-label="Project links">
+          <a href="#overview">Overview</a>
+          <a href="#collection">Collection process</a>
+          <a href="#data">Data</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <div class="paper-head">
+          <h1>EduMARS: A Multimodal Benchmark for Rubric-aligned Evaluation</h1>
+          <p class="subtitle">Realistic, Cognitively Demanding, K–12 Student Answer Grading</p>
+          <div class="resources" aria-label="Project resources">
+            <a href="https://aclanthology.org/2026.findings-acl.466/" target="_blank" rel="noreferrer">Paper</a>
+            <a href="https://huggingface.co/datasets/dsasdadsasd/EduMars" target="_blank" rel="noreferrer">Dataset</a>
+            <a href="https://github.com/potaoooooooos/EduMars" target="_blank" rel="noreferrer">Code</a>
+          </div>
+          <div class="overview" id="overview">
+            <p>Automated grading of student work is a critical application of AI in education. However, existing benchmarks fall short in evaluating models on realistic, cognitively demanding tasks. Most rely on synthetic, well-structured text inputs, overlooking the multimodal, error-prone, and often handwritten nature of real student responses, especially in K-12 settings.</p>
+            <p>We introduce <strong>EduMARS</strong>, a multimodal benchmark designed for rubric-aligned evaluation of real Chinese K-12 student answers. The dataset contains over <strong>4,500 authentic responses</strong> from high-stakes exams across eight subjects. The responses include noisy handwriting, mixed-layout diagrams, mathematical expressions, and narrative reasoning.</p>
+            <p>Each response is meticulously annotated by expert teachers using step-wise scoring rubrics, error classifications, and key-point mappings, providing fine-grained supervision aligned with real-world pedagogical practices.</p>
+          </div>
+        </div>
+
+        <section id="collection" aria-labelledby="collection-title">
+          <h2 id="collection-title">Collection process</h2>
+          <figure>
+            <div class="figure-wrap">
+              <img src="assets/figure-3-data-pipeline.png" alt="Figure 3 from the EduMARS paper, showing collection of exam responses, teacher annotation with step-wise scoring rubrics, and data standardization and quality control.">
+            </div>
+            <figcaption>Exam responses are gathered across subjects, annotated by teachers against step-wise rubrics, then standardized and checked for quality.</figcaption>
+          </figure>
+        </section>
+
+        <section id="data" aria-labelledby="data-title">
+          <h2 id="data-title">Data statistics</h2>
+          <p class="section-intro">The benchmark contains 4,501 student responses from eight subjects, covering short-answer, fill-in-the-blank, and problem-solving questions.</p>
+          <div class="chart-grid" aria-label="Four data distribution charts">
+            <figure>
+              <div class="figure-wrap"><img src="assets/distribution-subjects.png" alt="Counts of question types across eight EduMARS subjects."></div>
+              <figcaption>Subjects and question types</figcaption>
+            </figure>
+            <figure>
+              <div class="figure-wrap"><img src="assets/distribution-scores.png" alt="Distribution of normalized scoring rates in EduMARS."></div>
+              <figcaption>Score-rate distribution</figcaption>
+            </figure>
+            <figure>
+              <div class="figure-wrap"><img src="assets/distribution-steps.png" alt="Distribution of the number of teacher grading steps."></div>
+              <figcaption>Scoring steps per response</figcaption>
+            </figure>
+            <figure>
+              <div class="figure-wrap"><img src="assets/distribution-density.png" alt="Relationship between visual information density and scoring rate."></div>
+              <figcaption>Visual density and score rate</figcaption>
+            </figure>
+          </div>
+          <p class="stats-note">Across eight subjects, the dataset covers three response types, with a different mix across subjects. Scores span the full range, with fewer responses at the highest rates. Most answers are evaluated in a few rubric steps, while a small number require many. Visual information density has a modest positive association with score rate (Pearson r = 0.29).</p>
+          <h2 class="samples-heading">Dataset samples</h2>
+          <div class="data-grid">
+            <article class="sample-card" aria-label="Geography dataset sample">
+              <p class="sample-meta">Sample 1 · Geography · Short answer</p>
+              <p class="sample-question"><strong>Question</strong><br>In 2023, China’s lithium-ion battery output topped 940 GWh (up 25% year on year), with output value above RMB 1.4 trillion. Consumer, power, and energy-storage batteries accounted for 80, 675, and 185 GWh, respectively. The figures show the regional distribution of representative lithium-battery companies and lithium resources in China.<br><br>Based on the figures, infer the distribution pattern of China’s new-energy battery industry and explain its causes.</p>
+              <img class="sample-answer" src="assets/geography-question-figures.png" alt="Figures included in the geography question: a map of representative lithium-battery companies and a pie chart of lithium resource distribution in China.">
+              <p class="response-heading"><span>Student response</span><span class="overall-score">Overall score: 2 / 6</span></p>
+              <img class="sample-answer" src="assets/dataset-sample-geography.jpg" alt="Original handwritten geography response from EduMARS record 1.">
+              <p class="sample-label">Teacher rubric annotations</p>
+              <ol class="sample-annotations">
+                <li><strong>Scoring point</strong> “The eastern region has a long industrial history and a strong industrial and infrastructure base” · <span class="score-value">1 point</span><br><strong>Rationale</strong> The reference answer notes that eastern China has advanced technology, a strong talent pool, a developed economy, large market demand, and well-developed transport and infrastructure. The student’s phrase “strong industrial and infrastructure base” matches the infrastructure point for battery research in the east.</li>
+                <li><strong>Scoring point</strong> “Large population and a concentration of highly skilled talent” · <span class="score-value">1 point</span><br><strong>Rationale</strong> The reference answer identifies advanced technology, a large pool of highly educated talent, and strong research capacity in eastern China. The student directly mentions the concentration of highly skilled talent, matching one of these scoring points.</li>
+              </ol>
+            </article>
+            <article class="sample-card" aria-label="Mathematics long-answer dataset sample">
+              <p class="sample-meta">Sample 2 · Mathematics · Long answer</p>
+              <p class="sample-question"><strong>Question 15</strong><br>In triangle ABC, let <span class="math-expression">\(a\), \(b\), and \(c\)</span> denote the side lengths opposite <span class="math-expression">\(\angle A\), \(\angle B\),</span> and <span class="math-expression">\(\angle C\)</span>, respectively, and suppose that <span class="math-expression">\(2b+c-2a\cos C=0\)</span>. (1) Find <span class="math-expression">\(\angle A\)</span>. (2) Ray AB is rotated <span class="math-expression">\(90^\circ\)</span> about A and meets segment BC at E. Given <span class="math-expression">\(AE=1\)</span>, find the minimum area of triangle ABC.</p>
+              <p class="response-heading"><span>Student response</span><span class="overall-score">Overall score: 7 / 13</span></p>
+              <img class="sample-answer" src="assets/dataset-sample-math.jpg" alt="Full original handwritten mathematics response. Part 1 is completed and part 2 is partially worked.">
+              <p class="sample-label">Teacher rubric annotations</p>
+              <ol class="sample-annotations">
+                <li><strong>Scoring point</strong> <span class="math-expression">\(2b+c-2a\cdot\frac{a^2+b^2-c^2}{2ab}=0\)</span> · <span class="score-value">2 points</span><br><strong>Rationale</strong> The student correctly substitutes the cosine rule into the given equation.</li>
+                <li><strong>Scoring point</strong> <span class="math-expression">\(b^2+c^2-a^2=-bc\)</span> · <span class="score-value">2 points</span><br><strong>Rationale</strong> The student’s algebra gives the correct relation between the side lengths.</li>
+                <li><strong>Scoring point</strong><br>
+                  <span class="math-expression">\(\cos A=\frac{b^2+c^2-a^2}{2bc}=\frac{-bc}{2bc}=-\frac{1}{2}\)</span><br>
+                  <span class="math-expression">\(A=\frac{2\pi}{3}\)</span> · <span class="score-value">2 points</span><br>
+                  <strong>Rationale</strong> The student applies the cosine rule and uses the fact that A is an interior angle.
+                </li>
+                <li><strong>Scoring point</strong> <span class="math-expression">\(BE^2=AB^2+1\)</span> · <span class="score-value">1 point</span><br><strong>Rationale</strong> This relation follows from the right angle at A and <span class="math-expression">\(AE=1\)</span>. The correct notation for the right angle is <span class="math-expression">\(\angle BAE\)</span>.</li>
+              </ol>
+            </article>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>EduMARS · Multimodal, rubric-aligned evaluation of Chinese K–12 answers</footer>
+    </div>
+  </body>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, startup: { typeset: true } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</html>
